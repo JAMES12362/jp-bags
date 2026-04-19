@@ -1,37 +1,31 @@
-JP Bags gives players extra inventory weight when wearing a backpack (bag drawable).
+jp-evidence
+Description
+JP Evidence allows police officers to receive a bonus for their hard work!
 
-The script checks the players current clothing (via illenium-appearance) and applies additional carry weight using ox_inventory. Different bags can give different weight bonuses depending on your config.
+The script uses a shared evidence stash where officers can deposit seized items. Every set interval, the stash is processed, the total value is calculated, and the payout is split between all on-duty police.
 
 [Discord/ Support] -- Feel free to add me on discord, until I get something setup!
 
 Install:
 Drag and drop the folder into your resources folder (or equivalent) and ensure it in your server.cfg.
-Make sure it starts after ox_inventory, qbx_core, illenium-appearance and ox_lib.
-Tested with Qbox and CONFIRMED WORKING!
+
+You must also create a stash in your existing stash system (ox_inventory compatible) with a matching name (e.g. pdbonus_mrpd).
+
+Tested with Qbox and confirmed WORKING!
 
 Notes:
-This script reads the players bag drawable (component 5).
-You must configure your bag IDs in config.lua.
-Not all clothing packs use the same drawable IDs adjust accordingly.
-Supports multiple bags with different weight bonuses.
-Includes basic anti-spam protection for server events.
-Uses ox_lib notifications
-
-Example Config:
-Config.Bags = {
-    [4] = 15000,   -- +15kg
-    [45] = 20000,  -- +20kg
-    [86] = 10000,  -- +10kg
-}
-
+This script uses a shared stash, not per-player stashes.
+All evidence deposited is pooled together and paid out evenly to on-duty officers.
+The stash is automatically processed and cleared on a repeating timer.
+Withdrawals can be restricted by police grade (e.g. only ranks 7+ can withdraw).
+Stash names should NOT use evidence_* as this conflicts with ox_inventory internals. -- IF NAME evidence_pd you will keep getting kicked upon opening the stash!
+Use names like pdbonus_mrpd, pdbonus_sandy, etc.
 Dependencies:
 ox_lib
 ox_inventory
 qbx_core
-illenium-appearance
 Support:
 Buy Me a Coffee:
-
-If you enjoy my work feel free to buy me a coffee
+If you enjoy my work feel free to buy me a coffee :)
 
 www.buymeacoffee.com/jayeepeegaming
